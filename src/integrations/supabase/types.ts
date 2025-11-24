@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       auctions: {
         Row: {
+          bid_increment: number | null
           created_at: string | null
           created_by: string
           current_price: number
@@ -29,8 +30,11 @@ export type Database = {
           status: Database["public"]["Enums"]["auction_status"] | null
           title: string
           updated_at: string | null
+          views_count: number | null
+          winner_id: string | null
         }
         Insert: {
+          bid_increment?: number | null
           created_at?: string | null
           created_by: string
           current_price: number
@@ -44,8 +48,11 @@ export type Database = {
           status?: Database["public"]["Enums"]["auction_status"] | null
           title: string
           updated_at?: string | null
+          views_count?: number | null
+          winner_id?: string | null
         }
         Update: {
+          bid_increment?: number | null
           created_at?: string | null
           created_by?: string
           current_price?: number
@@ -59,11 +66,227 @@ export type Database = {
           status?: Database["public"]["Enums"]["auction_status"] | null
           title?: string
           updated_at?: string | null
+          views_count?: number | null
+          winner_id?: string | null
         }
         Relationships: [
           {
             foreignKeyName: "auctions_created_by_fkey"
             columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "auctions_winner_id_fkey"
+            columns: ["winner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      auction_categories: {
+        Row: {
+          auction_id: string
+          category_id: string
+          created_at: string | null
+          id: string
+        }
+        Insert: {
+          auction_id: string
+          category_id: string
+          created_at?: string | null
+          id?: string
+        }
+        Update: {
+          auction_id?: string
+          category_id?: string
+          created_at?: string | null
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "auction_categories_auction_id_fkey"
+            columns: ["auction_id"]
+            isOneToOne: false
+            referencedRelation: "auctions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "auction_categories_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      auction_views: {
+        Row: {
+          auction_id: string
+          created_at: string | null
+          id: string
+          ip_address: string | null
+          user_id: string | null
+        }
+        Insert: {
+          auction_id: string
+          created_at?: string | null
+          id?: string
+          ip_address?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          auction_id?: string
+          created_at?: string | null
+          id?: string
+          ip_address?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "auction_views_auction_id_fkey"
+            columns: ["auction_id"]
+            isOneToOne: false
+            referencedRelation: "auctions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "auction_views_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      categories: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          icon: string | null
+          id: string
+          name: string
+          slug: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          icon?: string | null
+          id?: string
+          name: string
+          slug: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          icon?: string | null
+          id?: string
+          name?: string
+          slug?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          auction_id: string | null
+          created_at: string | null
+          id: string
+          message: string
+          read: boolean | null
+          title: string
+          type: Database["public"]["Enums"]["notification_type"]
+          user_id: string
+        }
+        Insert: {
+          auction_id?: string | null
+          created_at?: string | null
+          id?: string
+          message: string
+          read?: boolean | null
+          title: string
+          type: Database["public"]["Enums"]["notification_type"]
+          user_id: string
+        }
+        Update: {
+          auction_id?: string | null
+          created_at?: string | null
+          id?: string
+          message?: string
+          read?: boolean | null
+          title?: string
+          type?: Database["public"]["Enums"]["notification_type"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_auction_id_fkey"
+            columns: ["auction_id"]
+            isOneToOne: false
+            referencedRelation: "auctions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          amount: number
+          auction_id: string
+          created_at: string | null
+          id: string
+          metadata: Json | null
+          payment_method: string | null
+          status: Database["public"]["Enums"]["payment_status"] | null
+          transaction_id: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          auction_id: string
+          created_at?: string | null
+          id?: string
+          metadata?: Json | null
+          payment_method?: string | null
+          status?: Database["public"]["Enums"]["payment_status"] | null
+          transaction_id?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          auction_id?: string
+          created_at?: string | null
+          id?: string
+          metadata?: Json | null
+          payment_method?: string | null
+          status?: Database["public"]["Enums"]["payment_status"] | null
+          transaction_id?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_auction_id_fkey"
+            columns: ["auction_id"]
+            isOneToOne: false
+            referencedRelation: "auctions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -221,6 +444,8 @@ export type Database = {
     Enums: {
       app_role: "admin" | "user"
       auction_status: "draft" | "scheduled" | "live" | "ended" | "cancelled"
+      notification_type: "bid_placed" | "outbid" | "auction_won" | "auction_lost" | "auction_ending_soon" | "auction_started" | "auction_cancelled"
+      payment_status: "pending" | "processing" | "completed" | "failed" | "refunded"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -350,6 +575,8 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "user"],
       auction_status: ["draft", "scheduled", "live", "ended", "cancelled"],
+      notification_type: ["bid_placed", "outbid", "auction_won", "auction_lost", "auction_ending_soon", "auction_started", "auction_cancelled"],
+      payment_status: ["pending", "processing", "completed", "failed", "refunded"],
     },
   },
 } as const

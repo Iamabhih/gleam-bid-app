@@ -1,73 +1,171 @@
-# Welcome to your Lovable project
+# 🎯 AuctionHub - World-Class Online Auction Platform
 
-## Project info
+A modern, feature-rich online auction platform built with React, TypeScript, and Supabase. Experience real-time bidding, advanced filtering, and a professional user interface.
 
-**URL**: https://lovable.dev/projects/d4a7e935-949e-463e-b2c6-39cc6b01c3c1
+## ✨ Features
 
-## How can I edit this code?
+### Core Functionality
+- 🔥 **Real-time Bidding** - Live bid updates using Supabase Realtime
+- 🎨 **Modern UI/UX** - Built with shadcn-ui and Tailwind CSS
+- 🔐 **Secure Authentication** - Email/password with role-based access control
+- 📱 **Fully Responsive** - Mobile-first design that works on all devices
 
-There are several ways of editing your application.
+### User Features
+- 🔍 **Advanced Search & Filtering** - Search, filter by status, category, and price range
+- 📄 **Pagination** - Efficient loading with 12 items per page
+- ⭐ **Watchlist** - Save favorite auctions for quick access
+- 👤 **Profile Management** - Edit profile, change password, upload avatar
+- 📊 **Personal Dashboard** - Track your bids and watchlisted items
+- 💰 **Bid Increment Validation** - Enforced minimum bid increments
 
-**Use Lovable**
+### Admin Features
+- ✏️ **Full Auction Management** - Create, edit, and delete auctions
+- 📸 **Image Upload** - Direct image upload to Supabase Storage
+- 🏷️ **Category Management** - Assign up to 3 categories per auction
+- 📈 **Auction Analytics** - Track views and bid activity
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/d4a7e935-949e-463e-b2c6-39cc6b01c3c1) and start prompting.
+### Advanced Features
+- 🌓 **Dark Mode** - System, light, and dark theme support
+- 🛡️ **XSS Protection** - DOMPurify sanitization for all user inputs
+- ⚡ **Loading Skeletons** - Smooth loading states for better UX
+- 🚨 **Error Boundaries** - Graceful error handling throughout the app
+- 🔔 **Auto Notifications** - Database triggers for bid notifications
+- 🏆 **Winner Detection** - Automatic winner assignment when auctions end
 
-Changes made via Lovable will be committed automatically to this repo.
+## 🚀 Quick Start
 
-**Use your preferred IDE**
+### Prerequisites
+- Node.js 18+ and npm
+- Supabase account (free tier works great)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Installation
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+1. **Clone the repository**
+   ```bash
+   git clone <YOUR_GIT_URL>
+   cd gleam-bid-app
+   ```
 
-Follow these steps:
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+3. **Set up environment variables**
+   Create `.env.local` with your Supabase credentials:
+   ```env
+   VITE_SUPABASE_URL=your_supabase_url
+   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+4. **Set up Supabase**
+   - Create a new Supabase project
+   - Run all migrations in `supabase/migrations/` in order
+   - Enable Realtime for `bids` and `auctions` tables
+   - Storage buckets are created via migrations
 
-# Step 3: Install the necessary dependencies.
-npm i
+5. **Start the development server**
+   ```bash
+   npm run dev
+   ```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+6. **Visit** `http://localhost:5173`
+
+### Demo Setup
+Visit `/demo-setup` to populate the database with sample data including:
+- 3 demo bidder accounts
+- 10 sample auctions with various statuses
+- Realistic bid history
+
+## 🏗️ Tech Stack
+
+### Frontend
+- **React 18.3** - Modern UI library
+- **TypeScript** - Type-safe development
+- **Vite 5.4** - Lightning-fast build tool
+- **TailwindCSS** - Utility-first styling
+- **shadcn-ui** - Beautiful, accessible components
+- **Lucide React** - Modern icon library
+- **React Router v6** - Client-side routing
+- **TanStack React Query** - Server state management
+- **React Hook Form** - Form handling
+- **Zod** - Schema validation
+- **DOMPurify** - XSS protection
+
+### Backend & Database
+- **Supabase** - Backend as a Service
+  - PostgreSQL database
+  - Realtime subscriptions
+  - Authentication & authorization
+  - Storage for images
+  - Row Level Security (RLS)
+
+## 📁 Project Structure
+
+```
+gleam-bid-app/
+├── src/
+│   ├── components/          # Reusable UI components
+│   │   ├── ui/              # shadcn-ui components (40+)
+│   │   ├── AuctionCard.tsx
+│   │   ├── CategoryBadge.tsx
+│   │   ├── ErrorBoundary.tsx
+│   │   ├── ImageUpload.tsx
+│   │   └── LoadingSkeleton.tsx
+│   ├── contexts/            # React contexts
+│   ├── hooks/               # Custom React hooks
+│   ├── integrations/        # Supabase client & types
+│   ├── lib/                 # Utility functions
+│   ├── pages/               # Route pages
+│   ├── App.tsx
+│   └── main.tsx
+├── supabase/
+│   └── migrations/          # Database migrations
+├── package.json
+└── README.md
 ```
 
-**Edit a file directly in GitHub**
+## 🗄️ Database Schema
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Core Tables
+- **profiles** - User profiles
+- **user_roles** - Role-based access
+- **auctions** - Auction listings
+- **bids** - Bid history
+- **watchlist** - User favorites
+- **categories** - Auction categories
+- **notifications** - User notifications
+- **payments** - Payment tracking
 
-**Use GitHub Codespaces**
+## 🔐 Security
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- Supabase Auth with role-based access
+- Row Level Security (RLS) on all tables
+- DOMPurify XSS protection
+- Error boundaries for graceful failures
+- Secure image uploads to Supabase Storage
 
-## What technologies are used for this project?
+## 🎨 Theming
 
-This project is built with:
+Complete dark mode with:
+- Light mode (default)
+- Dark mode
+- System mode (follows OS)
+- Persisted preference
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 🚢 Deployment
 
-## How can I deploy this project?
+Deploy to Vercel or Netlify:
+```bash
+npm run build
+```
 
-Simply open [Lovable](https://lovable.dev/projects/d4a7e935-949e-463e-b2c6-39cc6b01c3c1) and click on Share -> Publish.
+Set environment variables in your deployment platform.
 
-## Can I connect a custom domain to my Lovable project?
+## 📄 License
 
-Yes, you can!
+MIT License
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+---
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Built with ❤️ using React, TypeScript, and Supabase

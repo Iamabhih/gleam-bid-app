@@ -111,8 +111,18 @@ const AuctionDetail = () => {
     }
 
     const amount = parseFloat(bidAmount);
-    if (isNaN(amount) || amount <= auction.current_price) {
-      toast.error(`Bid must be higher than $${auction.current_price.toFixed(2)}`);
+    const bidIncrement = auction.bid_increment || 1.0;
+    const minimumBid = auction.current_price + bidIncrement;
+
+    if (isNaN(amount)) {
+      toast.error("Please enter a valid bid amount");
+      return;
+    }
+
+    if (amount < minimumBid) {
+      toast.error(
+        `Minimum bid is $${minimumBid.toFixed(2)} (current price + $${bidIncrement.toFixed(2)} increment)`
+      );
       return;
     }
 
@@ -256,15 +266,16 @@ const AuctionDetail = () => {
                         placeholder="Enter your bid"
                         value={bidAmount}
                         onChange={(e) => setBidAmount(e.target.value)}
-                        min={auction.current_price + 1}
-                        step="0.01"
+                        min={auction.current_price + (auction.bid_increment || 1)}
+                        step={auction.bid_increment || 1}
                       />
                       <Button variant="secondary" onClick={handlePlaceBid}>
                         Place Bid
                       </Button>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      Minimum bid: ${(auction.current_price + 1).toFixed(2)}
+                      Minimum bid: ${(auction.current_price + (auction.bid_increment || 1)).toFixed(2)}
+                      {auction.bid_increment && ` (increment: $${auction.bid_increment.toFixed(2)})`}
                     </p>
                   </div>
                 )}
